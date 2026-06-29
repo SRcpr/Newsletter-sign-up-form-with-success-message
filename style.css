@@ -1,0 +1,246 @@
+/* Custom Properties from style-guide.md */
+:root {
+  --primary-red: hsl(4, 100%, 67%);
+  --neutral-blue-800: hsl(234, 29%, 20%);
+  --neutral-blue-700: hsl(235, 18%, 26%);
+  --neutral-grey: hsl(0, 0%, 58%);
+  --neutral-white: hsl(0, 0%, 100%);
+  --gradient-orange: linear-gradient(135deg, #FF527B 0%, #FF6A3A 100%);
+}
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  background-color: var(--neutral-white); 
+  color: var(--neutral-blue-800);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 340px;
+  
+}
+
+.card {
+  display: flex;
+  flex-direction: column; 
+  width: 100%;
+}
+
+.card-image {
+  width: 100%;
+  height: 284px;
+}
+
+.card-image picture,
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 0 24px 24px; 
+}
+
+.card-content {
+  padding: 40px 24px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  color: var(--neutral-blue-700);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.features-list {
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+.features-list li {
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.features-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 21px;
+  height: 21px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 21 21'%3E%3Cg fill='none'%3E%3Ccircle cx='10.5' cy='10.5' r='10.5' fill='%23FF6155'/%3E%3Cpath stroke='%23FFF' stroke-width='2' d='m6 10.3 2.7 2.7 6.3-6.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
+
+.input-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+label {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-red);
+  display: none;
+}
+
+input[type="email"] {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid var(--neutral-grey);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--neutral-blue-800);
+  margin-bottom: 24px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="email"]:focus {
+  border-color: var(--neutral-blue-800);
+}
+
+.form-error input[type="email"] {
+  border-color: var(--primary-red);
+  background-color: rgba(255, 97, 85, 0.15);
+  color: var(--primary-red);
+}
+
+.form-error .error-msg {
+  display: block;
+}
+.btn {
+  width: 100%;
+  padding: 18px;
+  background-color: var(--neutral-blue-800);
+  color: var(--neutral-white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--gradient-orange);
+  box-shadow: 0 16px 32px rgba(255, 98, 87, 0.4);
+}
+.card-success {
+  padding: 140px 24px 40px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--neutral-white);
+}
+
+.card-success h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 40px;
+  margin-bottom: 24px;
+}
+
+.card-success p {
+  color: var(--neutral-blue-700);
+  line-height: 1.5;
+  margin-bottom: auto;
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+
+@media (min-width: 768px) {
+  body {
+    background-color: var(--neutral-blue-700);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 930px;
+    padding: 15px;
+  }
+
+  .card {
+    background-color: var(--neutral-white);
+    border-radius: 36px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 400px; 
+    gap: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    flex-direction: row; 
+  }
+
+  .card-content {
+    padding: 0 0 0 32px;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  .card-image {
+    height: 100%;
+    order: 2;
+  }
+
+  .card-image picture,
+  .card-image img {
+    border-radius: 16px; 
+  }
+
+  .card-success {
+    border-radius: 36px;
+    padding: 64px;
+    max-width: 500px;
+    min-height: auto;
+    margin: 0 auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    display: block;
+  }
+
+  .card-success h2 {
+    font-size: 3.5rem;
+    margin-top: 0;
+  }
+
+  .card-success p {
+    margin-bottom: 40px;
+    padding: 0;
+  }
+}

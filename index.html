@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Newsletter Sign-up</title>
+    <!-- Google Fonts: Roboto (From style-guide.md) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- 1. SIGN-UP CARD (desktop-design.jpg & mobile-design.jpg) -->
+      <div class="card" id="signupCard">
+        <div class="card-image">
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset="./assets/images/illustration-sign-up-mobile.svg"
+            />
+            <img
+              src="./assets/images/illustration-sign-up-desktop.svg"
+              alt="Newsletter Illustration"
+            />
+          </picture>
+        </div>
+        <div class="card-content">
+          <h1>Stay updated!</h1>
+          <p class="subtitle">
+            Join 60,000+ product managers receiving monthly updates on:
+          </p>
+
+          <ul class="features-list">
+            <li>Product discovery and building what matters</li>
+            <li>Measuring to ensure updates are a success</li>
+            <li>And much more!</li>
+          </ul>
+
+          <form id="newsletterForm" novalidate>
+            <div class="input-header">
+              <label for="email">Email address</label>
+              <!-- Error state wrapper (error-states.jpg) -->
+              <span class="error-msg" id="errorMsg">Valid email required</span>
+            </div>
+            <input
+              type="email"
+              id="email"
+              placeholder="email@company.com"
+              autocomplete="off"
+            />
+
+            <button type="submit" class="btn">
+              Subscribe to monthly newsletter
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 2. SUCCESS CARD (desktop-success.jpg & mobile-success.jpg) -->
+      <div class="card-success hidden" id="successCard">
+        <div class="success-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+          >
+            <g fill="none">
+              <circle cx="32" cy="32" r="32" fill="#FF6155" />
+              <path
+                stroke="#FFF"
+                stroke-width="5"
+                d="m18.286 31.688 8.134 8.134 18.183-18.183"
+              />
+            </g>
+          </svg>
+        </div>
+        <h2>Thanks for subscribing!</h2>
+        <p>
+          A confirmation email has been sent to
+          <strong id="submittedEmail">email@company.com</strong>. Please open it
+          and click the button inside to confirm your subscription.
+        </p>
+        <!-- desktop-success-active.jpg behavior -->
+        <button class="btn" id="dismissBtn">Dismiss message</button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
